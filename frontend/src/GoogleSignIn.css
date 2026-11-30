@@ -1,0 +1,40 @@
+.google-signin-wrap {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 44px;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9px;
+}
+
+.google-signin-wrap > div {
+  width: 100%;
+}
+
+.google-signin-wrap iframe {
+  max-width: 100%;
+}
+
+.google-signin-wrap.is-disabled {
+  opacity: 0.58;
+  pointer-events: none;
+}
+
+.google-signin-loading {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 248, 239, 0.88);
+  color: #183D38;
+  font-size: 13px;
+}
+
+.google-signin-config {
+  margin: 0;
+  color: #A63E2C;
+  font-size: 12px;
+  text-align: center;
+}

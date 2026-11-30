@@ -1,0 +1,83 @@
+﻿.customer-orders-page, .customer-invoice-page { width: 100%; max-width: 1020px; margin: 0 auto; color: #163E68; }
+.customer-orders-heading { margin-bottom: 25px; }
+.customer-orders-eyebrow, .invoice-label { display: block; color: #2563A6; font-size: 9px; font-weight: 700; letter-spacing: .13em; }
+.customer-orders-heading h1 { margin: 8px 0; font-size: clamp(32px, 5vw, 48px); font-weight: 700; letter-spacing: -.06em; }
+.customer-orders-heading h1 em { color: #2563A6; font-style: normal; }
+.customer-orders-heading p { margin: 0; color: rgba(22, 62, 104, .68); font-size: 13px; }
+.customer-orders-list { display: grid; gap: 13px; }
+.customer-order-card { padding: 18px; border: 1px solid rgba(22, 62, 104, .13); border-radius: 12px; background: #FFF; box-shadow: 0 6px 20px rgba(22, 62, 104, .04); }
+.customer-order-topline, .customer-order-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.customer-order-topline > div, .customer-order-main > div { display: grid; gap: 5px; }
+.customer-order-topline strong, .customer-order-main strong { color: #163E68; font-size: 12px; font-weight: 600; }
+.customer-order-status { padding: 6px 9px; border-radius: 20px; background: rgba(37, 99, 166, .1); color: #2563A6; font-size: 9px; font-weight: 600; }
+.customer-order-status.status-cancelled, .customer-order-status.status-failed { background: rgba(217, 93, 93, .1); color: #A63E3E; }
+.customer-order-main { display: grid; grid-template-columns: 1fr 1.3fr auto; gap: 15px; margin: 17px 0; padding: 14px 0; border-top: 1px solid rgba(22, 62, 104, .1); border-bottom: 1px solid rgba(22, 62, 104, .1); }
+.customer-order-footer { color: rgba(22, 62, 104, .65); font-size: 10px; }
+.customer-order-footer a, .customer-orders-empty a { color: #2563A6; font-size: 11px; font-weight: 700; text-decoration: none; }
+.customer-order-footer a:hover, .customer-orders-empty a:hover { color: #163E68; }
+.customer-orders-empty, .customer-orders-state, .invoice-page-state { display: grid; min-height: 220px; place-content: center; justify-items: center; gap: 9px; padding: 20px; border: 1px solid rgba(22, 62, 104, .12); border-radius: 12px; background: #FFF; text-align: center; }
+.customer-orders-empty strong { font-size: 17px; }
+.customer-orders-empty p, .customer-orders-state p, .invoice-page-state p { margin: 0; color: rgba(22, 62, 104, .65); font-size: 12px; }
+.customer-orders-state.is-error, .invoice-page-state.is-error { color: #A63E3E; }
+.customer-orders-state button, .invoice-page-state button { min-height: 36px; padding: 0 13px; border: 1px solid rgba(37, 99, 166, .24); border-radius: 7px; background: #FFF; color: #2563A6; font: inherit; font-size: 11px; cursor: pointer; }
+.invoice-page-state a { color: #2563A6; font-size: 11px; }
+.invoice-success-banner { display: grid; gap: 4px; margin-bottom: 16px; padding: 15px 17px; border: 1px solid rgba(37, 99, 166, .2); border-radius: 9px; background: rgba(37, 99, 166, .08); color: #163E68; }
+.invoice-success-banner.is-paid { background: #2563A6; color: #FFF; }
+.invoice-success-banner strong { font-size: 13px; }
+.invoice-success-banner span { font-size: 11px; opacity: .82; }
+.invoice-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 13px; }
+.invoice-actions > div { display: flex; gap: 8px; }
+.invoice-back-link { color: #2563A6; font-size: 11px; font-weight: 600; text-decoration: none; }
+.invoice-primary-button, .invoice-secondary-button { min-height: 38px; padding: 0 13px; border: 1px solid #2563A6; border-radius: 7px; background: #2563A6; color: #FFF; font: inherit; font-size: 10px; font-weight: 600; cursor: pointer; }
+.invoice-secondary-button { background: #FFF; color: #2563A6; }
+.invoice-primary-button:disabled { opacity: .6; cursor: wait; }
+.invoice-inline-error { padding: 10px 12px; border-radius: 7px; background: #FFF0ED; color: #A63E3E; font-size: 11px; }
+.invoice-document { padding: clamp(19px, 4vw, 42px); border: 1px solid rgba(22, 62, 104, .13); border-radius: 12px; background: #FFF; box-shadow: 0 8px 30px rgba(22, 62, 104, .06); }
+.invoice-document-header { display: flex; justify-content: space-between; gap: 18px; margin: calc(clamp(19px, 4vw, 42px) * -1) calc(clamp(19px, 4vw, 42px) * -1) 27px; padding: 25px clamp(19px, 4vw, 42px); border-radius: 12px 12px 0 0; background: #163E68; color: #FFF; }
+.invoice-document-header > div:first-child { display: grid; align-content: center; gap: 8px; }
+.invoice-document-header > div:first-child strong { font-size: 24px; font-weight: 700; letter-spacing: -.04em; }
+.invoice-document-header > div:first-child span { color: rgba(255, 255, 255, .72); font-size: 8px; letter-spacing: .14em; }
+.invoice-heading-label { display: grid; justify-items: end; align-content: center; gap: 7px; }
+.invoice-heading-label b { font-size: 19px; letter-spacing: .04em; }
+.invoice-heading-label span { color: rgba(255, 255, 255, .72); font-size: 9px; overflow-wrap: anywhere; text-align: right; }
+.invoice-document-meta { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-bottom: 28px; }
+.invoice-document-meta > section { display: grid; align-content: start; gap: 7px; color: rgba(22, 62, 104, .76); font-size: 10px; line-height: 1.5; }
+.invoice-document-meta > section > strong { color: #163E68; font-size: 13px; }
+.invoice-document-meta > section:last-child > div { display: flex; justify-content: space-between; gap: 10px; }
+.invoice-document-meta > section:last-child > div strong { color: #163E68; font-size: 9px; text-align: right; overflow-wrap: anywhere; }
+.invoice-document-meta .invoice-pending { color: #A36C0D !important; }
+.invoice-document-meta .invoice-paid { color: #2563A6 !important; }
+.invoice-items-wrap { overflow-x: auto; }
+.invoice-items { width: 100%; border-collapse: collapse; font-size: 10px; }
+.invoice-items th { padding: 10px 8px; background: #EAF2FA; color: #163E68; font-size: 8px; letter-spacing: .08em; text-align: left; }
+.invoice-items td { padding: 12px 8px; border-bottom: 1px solid rgba(22, 62, 104, .1); }
+.invoice-items th:not(:first-child), .invoice-items td:not(:first-child) { text-align: right; white-space: nowrap; }
+.invoice-totals { display: grid; width: min(100%, 320px); gap: 10px; margin: 19px 0 0 auto; color: rgba(22, 62, 104, .76); font-size: 10px; }
+.invoice-totals > div { display: flex; justify-content: space-between; gap: 12px; }
+.invoice-totals strong { color: #163E68; font-weight: 600; }
+.invoice-totals .invoice-final-total { margin-top: 4px; padding-top: 12px; border-top: 1px solid #2563A6; color: #163E68; font-size: 12px; font-weight: 700; }
+.invoice-totals .invoice-final-total strong { font-size: 15px; }
+.invoice-document-footer { margin-top: 35px; padding-top: 16px; border-top: 1px solid rgba(22, 62, 104, .11); color: #2563A6; font-size: 11px; font-weight: 600; text-align: center; }
+
+@media (max-width: 620px) {
+  .customer-order-card { padding: 13px; }
+  .customer-order-main { grid-template-columns: 1fr 1fr; }
+  .customer-order-main > div:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .customer-order-footer { align-items: flex-start; flex-direction: column; }
+  .invoice-actions { align-items: flex-start; flex-direction: column; }
+  .invoice-actions > div { width: 100%; }
+  .invoice-actions button { flex: 1; }
+  .invoice-document-meta { grid-template-columns: 1fr; gap: 19px; }
+  .invoice-items { min-width: 520px; }
+}
+
+@media print {
+  body * { visibility: hidden !important; }
+  .customer-invoice-page, .customer-invoice-page * { visibility: visible !important; }
+  .customer-invoice-page { position: absolute; inset: 0; width: 100%; max-width: none; margin: 0; color: #163E68; }
+  .invoice-actions, .invoice-success-banner, .invoice-inline-error { display: none !important; }
+  .invoice-document { padding: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .invoice-document-header { margin: 0 0 24px; border-radius: 0; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .invoice-items th { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .site-footer, .navbar { display: none !important; }
+}
