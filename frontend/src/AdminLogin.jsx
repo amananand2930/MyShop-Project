@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./AdminLogin.css";
+import { apiUrl } from "./api.js";
 
 function AdminLogin() {
   const [email, setEmail] = useState("");
@@ -17,7 +18,7 @@ function AdminLogin() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/admin/login",
+        apiUrl("auth/admin/login"),
         {
           method: "POST",
           headers: {

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import "./Products.css";
 import { readCart, saveCart } from "./cartStorage.js";
+import { apiUrl } from "./api.js";
 
 function Products() {
   const [products, setProducts] = useState([]);
@@ -16,7 +17,7 @@ function Products() {
   const selectedCategory = searchParams.get("category") || "all";
 
   useEffect(() => {
-    fetch("http://localhost:5000/api/products")
+    fetch(apiUrl("products"))
       .then((response) => {
         if (!response.ok) {
           throw new Error("Products load nahi hue");

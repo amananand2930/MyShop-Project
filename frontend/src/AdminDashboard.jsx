@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import "./AdminDashboard.css";
+import { API_BASE_URL as API_URL } from "./api.js";
 
-const API_URL = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/+$/, "");
 const LOW_STOCK_LIMIT = 5;
 const ORDER_STATUSES = ["Pending", "Processing", "Shipped", "Delivered", "Failed", "Cancelled"];
 const DELIVERY_STATUSES = [

@@ -1,6 +1,6 @@
 export function normalizeApiBaseUrl(configuredBaseUrl) {
   const baseUrl = String(configuredBaseUrl || "").trim().replace(/\/+$/, "");
-  if (!baseUrl) return "/api";
+  if (!baseUrl) return "https://myshop-project-kxm3.onrender.com/api";
   return /\/api$/i.test(baseUrl) ? baseUrl : `${baseUrl}/api`;
 }
 

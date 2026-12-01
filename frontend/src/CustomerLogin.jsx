@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import GoogleSignIn from "./GoogleSignIn.jsx";
 import "./CustomerLogin.css";
 import { saveCustomerSession } from "./customerSession.js";
+import { apiUrl } from "./api.js";
 
 function CustomerLogin() {
   const [email, setEmail] = useState("");
@@ -18,7 +19,7 @@ function CustomerLogin() {
     setError("");
     setGoogleLoading(true);
     try {
-      const response = await fetch("http://localhost:5000/api/auth/google", {
+      const response = await fetch(apiUrl("auth/google"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ credential }),
@@ -41,7 +42,7 @@ function CustomerLogin() {
 
     try {
       setLoading(true);
-      const response = await fetch("http://localhost:5000/api/auth/login", {
+      const response = await fetch(apiUrl("auth/login"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password }),

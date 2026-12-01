@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import "./Checkout.css";
 import { clearCartAfterConfirmedOrder, readCart } from "./cartStorage.js";
 import { clearCustomerSession } from "./customerSession.js";
+import { apiUrl } from "./api.js";
 
 function Checkout() {
   const navigate = useNavigate();
@@ -31,7 +32,7 @@ function Checkout() {
     }
 
     try {
-      const response = await fetch("http://localhost:5000/api/auth/customer/session", {
+      const response = await fetch(apiUrl("auth/customer/session"), {
         headers: { Authorization: `Bearer ${token}` },
       });
 
@@ -124,7 +125,7 @@ function Checkout() {
   }, []);
 
   const placeCodOrder = async ({ token, products, address: deliveryAddress, idempotencyKey }) => {
-    const response = await fetch("http://localhost:5000/api/orders", {
+    const response = await fetch(apiUrl("orders"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -144,7 +145,7 @@ function Checkout() {
   };
 
   const placeRazorpayOrder = async ({ token, products, address: deliveryAddress, idempotencyKey }) => {
-    const createResponse = await fetch("http://localhost:5000/api/orders/razorpay/create", {
+    const createResponse = await fetch(apiUrl("orders/razorpay/create"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -172,7 +173,7 @@ function Checkout() {
         theme: { color: "#176B65" },
         handler: async (gatewayResponse) => {
           try {
-            const verifyResponse = await fetch("http://localhost:5000/api/orders/razorpay/verify", {
+            const verifyResponse = await fetch(apiUrl("orders/razorpay/verify"), {
               method: "POST",
               headers: {
                 "Content-Type": "application/json",
@@ -204,7 +205,7 @@ function Checkout() {
   };
 
   const placeRazorpayQrOrder = async ({ token, products, address: deliveryAddress, idempotencyKey }) => {
-    const response = await fetch("http://localhost:5000/api/orders/razorpay/qr/create", {
+    const response = await fetch(apiUrl("orders/razorpay/qr/create"), {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -228,7 +229,7 @@ function Checkout() {
       checking = true;
       try {
         const token = localStorage.getItem("customerToken");
-        const response = await fetch(`http://localhost:5000/api/orders/razorpay/qr/${qrPayment.paymentAttemptId}/status`, {
+        const response = await fetch(apiUrl(`orders/razorpay/qr/${qrPayment.paymentAttemptId}/status`), {
           headers: { Authorization: `Bearer ${token}` },
         });
         const result = await response.json();

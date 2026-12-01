@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from "react-router-dom";
 import "./CustomerRegister.css";
 import GoogleSignIn from "./GoogleSignIn.jsx";
 import { saveCustomerSession } from "./customerSession.js";
+import { apiUrl } from "./api.js";
 
 function CustomerRegister() {
   const [name, setName] = useState("");
@@ -25,7 +26,7 @@ function CustomerRegister() {
     setError("");
     setGoogleLoading(true);
     try {
-      const response = await fetch("http://localhost:5000/api/auth/google", {
+      const response = await fetch(apiUrl("auth/google"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ credential }),
@@ -58,7 +59,7 @@ function CustomerRegister() {
 
     try {
       setLoading(true);
-      const response = await fetch("http://localhost:5000/api/auth/register", {
+      const response = await fetch(apiUrl("auth/register"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

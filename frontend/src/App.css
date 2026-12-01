@@ -26,6 +26,7 @@
 .navbar-register-link span { font-size: 14px; }
 .navbar-signout-link { padding: 9px 12px; border: 1px solid rgba(24,61,56,.2); border-radius: 6px; background: #fff; cursor: pointer; white-space: nowrap; }
 .navbar-account-links .navbar-admin-link { color: rgba(24,61,56,0.58); font-size: 9px; }
+.navbar-menu-toggle { display: none; }
 
 .site-footer { width: min(100% - 64px, 1320px); margin: 0 auto; padding: 35px 0 19px; border-top: 1px solid rgba(24,61,56,0.18); }
 .site-footer-main { display: grid; grid-template-columns: .7fr 1.2fr 1fr; align-items: start; gap: 24px; padding-bottom: 27px; }
@@ -46,11 +47,16 @@
 @media (max-width: 560px) {
   .navbar { width: calc(100% - 30px); grid-template-columns: 1fr auto; min-height: 0; padding: 14px 0 11px; }
   .logo { font-size: 23px; }
-  .navbar-account-links { grid-column: 1 / -1; grid-row: 3; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(24,61,56,0.1); }
+  .navbar-menu-toggle { display: grid; width: 40px; height: 40px; grid-column: 2; grid-row: 1; align-content: center; justify-items: center; gap: 4px; padding: 0; border: 1px solid rgba(23,107,101,0.25); border-radius: 8px; background: #FFF8EF; }
+  .navbar-menu-toggle span { display: block; width: 16px; height: 2px; border-radius: 2px; background: #176B65; }
+  .navbar-menu-toggle:focus-visible { outline: 3px solid #FF765E; outline-offset: 2px; }
+  .navbar-account-links { display: none; }
   .navbar-account-links > a { font-size: 10px; }
   .navbar-account-links .navbar-register-link { padding: 8px 11px; font-size: 9px; }
   .navbar-signout-link { padding: 7px 10px; }
-  .nav-links { grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(24,61,56,0.1); }
+  .nav-links { display: none; }
+  .navbar.is-mobile-menu-open .nav-links { display: flex; grid-column: 1 / -1; grid-row: 2; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(24,61,56,0.1); }
+  .navbar.is-mobile-menu-open .navbar-account-links { display: flex; grid-column: 1 / -1; grid-row: 3; justify-content: space-between; gap: 8px; padding-top: 8px; border-top: 1px solid rgba(24,61,56,0.1); }
   .nav-links a { font-size: 10px; }
   .site-footer { width: calc(100% - 30px); padding-top: 25px; }
   .site-footer-main { grid-template-columns: 1fr auto; gap: 12px; }

@@ -2,8 +2,8 @@ import { useCallback, useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "./CustomerOrders.css";
 import { clearCustomerSession } from "./customerSession.js";
+import { API_BASE_URL as API_URL } from "./api.js";
 
-const API_URL = (import.meta.env.VITE_API_BASE_URL || "/api").replace(/\/+$/, "");
 const formatPrice = (amount) => new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 2 }).format(Number(amount) || 0);
 const formatDate = (date) => date ? new Intl.DateTimeFormat("en-IN", { dateStyle: "medium", timeStyle: "short" }).format(new Date(date)) : "Date unavailable";
 
