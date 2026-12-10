@@ -11,12 +11,12 @@ function Checkout() {
   const [cartItems, setCartItems] = useState(() => readCart());
   const [customerName, setCustomerName] = useState("");
   const [email, setEmail] = useState("");
+  const [customerMobile, setCustomerMobile] = useState("");
   const [address, setAddress] = useState("");
   const [loading, setLoading] = useState(false);
   const [sessionChecking, setSessionChecking] = useState(true);
   const [sessionError, setSessionError] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("COD");
-  const [qrPayment, setQrPayment] = useState(null);
 
   const verifyCustomerSession = useCallback(async (showLoading = false) => {
     const token = localStorage.getItem("customerToken");
@@ -49,6 +49,7 @@ function Checkout() {
       if (data.user) {
         setCustomerName(data.user.name || "");
         setEmail(data.user.email || "");
+        setCustomerMobile(typeof data.user.mobile === "string" ? data.user.mobile : "");
       }
     } catch (error) {
       setSessionError(error.message || "Could not verify your login right now.");
@@ -169,7 +170,11 @@ function Checkout() {
         name: "MyShop",
         description: "MyShop order payment",
         order_id: paymentOrder.orderId,
-        prefill: { name: customerName, email },
+        prefill: {
+          name: customerName,
+          email,
+          ...(customerMobile ? { contact: customerMobile } : {}),
+        },
         theme: { color: "#176B65" },
         handler: async (gatewayResponse) => {
           try {
@@ -204,57 +209,6 @@ function Checkout() {
     });
   };
 
-  const placeRazorpayQrOrder = async ({ token, products, address: deliveryAddress, idempotencyKey }) => {
-    const response = await fetch(apiUrl("orders/razorpay/qr/create"), {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${token}`,
-        "Idempotency-Key": idempotencyKey,
-      },
-      body: JSON.stringify({ products, address: deliveryAddress }),
-    });
-    const data = await response.json();
-    if (!response.ok) throw new Error(data.message || "UPI QR payment could not be started.");
-    if (!data.alreadyPaid) setQrPayment(data);
-    return data;
-  };
-
-  useEffect(() => {
-    if (!qrPayment?.paymentAttemptId || qrPayment.state !== "PENDING") return undefined;
-    let cancelled = false;
-    let checking = false;
-    const checkStatus = async () => {
-      if (checking) return;
-      checking = true;
-      try {
-        const token = localStorage.getItem("customerToken");
-        const response = await fetch(apiUrl(`orders/razorpay/qr/${qrPayment.paymentAttemptId}/status`), {
-          headers: { Authorization: `Bearer ${token}` },
-        });
-        const result = await response.json();
-        if (!response.ok) throw new Error(result.message || "Payment status could not be checked.");
-        if (cancelled) return;
-        if (result.state === "SUCCESS") {
-          if (!clearCartAfterSuccess("UPI_QR", result.order)) {
-            throw new Error("Payment is not yet confirmed. Your cart is still saved.");
-          }
-          navigate(`/order-success/${result.order._id}`, { state: { checkoutSuccess: true } });
-        } else if (result.state !== "PENDING") {
-          if (result.state === "EXPIRED" || (result.state === "FAILED" && !result.canRetry)) sessionStorage.removeItem("myshopCheckoutIntent");
-          setQrPayment((current) => ({ ...current, state: result.state, canRetry: Boolean(result.canRetry) }));
-        }
-      } catch (error) {
-        if (!cancelled) setQrPayment((current) => ({ ...current, statusMessage: error.message || "Payment status could not be checked." }));
-      } finally {
-        checking = false;
-      }
-    };
-    checkStatus();
-    const timer = window.setInterval(checkStatus, 3000);
-    return () => { cancelled = true; window.clearInterval(timer); };
-  }, [qrPayment?.paymentAttemptId, qrPayment?.state, clearCartAfterSuccess, navigate]);
-
   const handlePlaceOrder = async (e) => {
     e.preventDefault();
 
@@ -281,16 +235,6 @@ function Checkout() {
       }));
 
       const idempotencyKey = getIdempotencyKey(cart, paymentMethod);
-      if (paymentMethod === "UPI_QR") {
-        const qrResult = await placeRazorpayQrOrder({ token, products, address, idempotencyKey });
-        if (qrResult.alreadyPaid) {
-          if (!clearCartAfterSuccess("UPI_QR", qrResult.order)) {
-            throw new Error("Payment is not yet confirmed. Your cart is still saved.");
-          }
-          navigate(`/order-success/${qrResult.order._id}`, { state: { checkoutSuccess: true } });
-        }
-        return;
-      }
       const result = paymentMethod === "RAZORPAY"
         ? await placeRazorpayOrder({ token, products, address, idempotencyKey })
         : await placeCodOrder({ token, products, address, idempotencyKey });
@@ -321,7 +265,7 @@ function Checkout() {
     );
   }
 
-  if (cartItems.length === 0 && !qrPayment) {
+  if (cartItems.length === 0) {
     return <div className="myshop-checkout"><div className="checkout-breadcrumb"><Link to="/">MyShop</Link><span>/</span><span>Checkout</span></div><section className="checkout-empty-cart"><span className="checkout-eyebrow">MYSHOP / YOUR BAG</span><h1>Your cart is empty.</h1><p>Add something to your bag before continuing to checkout.</p><Link to="/products" className="checkout-empty-cart-link">Explore the collection</Link></section></div>;
   }
 
@@ -352,30 +296,24 @@ function Checkout() {
           <section className="checkout-form-section checkout-payment-section" aria-labelledby="checkout-payment-title">
             <div className="checkout-section-heading"><span>03</span><div><h2 id="checkout-payment-title">Payment method</h2><p>Choose how you would like to pay for this order.</p></div></div>
             <div className="checkout-payment-options">
-              <label className={`checkout-payment-option${paymentMethod === "COD" ? " is-selected" : ""}`}>
-                <input type="radio" name="paymentMethod" value="COD" checked={paymentMethod === "COD"} onChange={() => setPaymentMethod("COD")} />
-                <span className="checkout-payment-radio" aria-hidden="true" />
-                <span className="checkout-payment-copy"><strong>Cash on Delivery</strong><small>Pay when your order arrives</small></span>
-                <span className="checkout-payment-tag">PAY LATER</span>
-              </label>
               <label className={`checkout-payment-option${paymentMethod === "RAZORPAY" ? " is-selected" : ""}`}>
                 <input type="radio" name="paymentMethod" value="RAZORPAY" checked={paymentMethod === "RAZORPAY"} onChange={() => setPaymentMethod("RAZORPAY")} />
                 <span className="checkout-payment-radio" aria-hidden="true" />
                 <span className="checkout-payment-copy"><strong>Pay Online</strong><small>Secure payment with Razorpay</small></span>
                 <span className="checkout-payment-tag">SECURE</span>
               </label>
-              <label className={`checkout-payment-option${paymentMethod === "UPI_QR" ? " is-selected" : ""}`}>
-                <input type="radio" name="paymentMethod" value="UPI_QR" checked={paymentMethod === "UPI_QR"} onChange={() => setPaymentMethod("UPI_QR")} />
+              <label className={`checkout-payment-option${paymentMethod === "COD" ? " is-selected" : ""}`}>
+                <input type="radio" name="paymentMethod" value="COD" checked={paymentMethod === "COD"} onChange={() => setPaymentMethod("COD")} />
                 <span className="checkout-payment-radio" aria-hidden="true" />
-                <span className="checkout-payment-copy"><strong>UPI QR Code</strong><small>Scan with any supported UPI app</small></span>
-                <span className="checkout-payment-tag">SCAN TO PAY</span>
+                <span className="checkout-payment-copy"><strong>Cash on Delivery</strong><small>Pay when your order arrives</small></span>
+                <span className="checkout-payment-tag">PAY LATER</span>
               </label>
             </div>
           </section>
 
           <div className="checkout-form-note"><span aria-hidden="true">i</span><p>Your order is connected to your signed-in MyShop account. Online payments are confirmed securely before an order is marked paid.</p></div>
           <button className="checkout-place-order" type="submit" disabled={loading}>
-            <span>{loading ? (paymentMethod === "COD" ? "Placing your order..." : "Starting secure payment...") : (paymentMethod === "RAZORPAY" ? "Continue to secure payment" : paymentMethod === "UPI_QR" ? "Create secure UPI QR" : "Place COD order")}</span><b aria-hidden="true">{loading ? "…" : "↗"}</b>
+            <span>{loading ? (paymentMethod === "COD" ? "Placing your order..." : "Starting secure payment...") : (paymentMethod === "RAZORPAY" ? "Continue to secure payment" : "Place COD order")}</span><b aria-hidden="true">{loading ? "…" : "↗"}</b>
           </button>
           <p className="checkout-submit-caption">By placing your order, you confirm that your contact and delivery details are correct.</p>
         </form>
@@ -406,27 +344,6 @@ function Checkout() {
           <Link className="checkout-back-to-cart" to="/cart"><span aria-hidden="true">←</span> Return to shopping bag</Link>
         </aside>
       </div>
-      {qrPayment && <div className="checkout-qr-backdrop" role="presentation">
-        <section className="checkout-qr-dialog" role="dialog" aria-modal="true" aria-labelledby="checkout-qr-title">
-          <button type="button" className="checkout-qr-close" aria-label="Close payment QR" onClick={() => setQrPayment(null)}>×</button>
-          <span className="checkout-eyebrow">MYSHOP / SECURE UPI</span>
-          <h2 id="checkout-qr-title">{qrPayment.state === "SUCCESS" ? "Payment confirmed" : qrPayment.state === "EXPIRED" ? "QR expired" : qrPayment.state === "FAILED" ? "Payment not completed" : "Scan to pay"}</h2>
-          {qrPayment.state === "PENDING" && <>
-            <p>Scan this Razorpay QR with your UPI app. Keep this page open while we confirm your payment.</p>
-            <img className="checkout-qr-image" src={qrPayment.imageUrl} alt="Razorpay UPI payment QR code" />
-            <strong className="checkout-qr-amount">{formatPrice(qrPayment.amount / 100)}</strong>
-            <p className="checkout-qr-pending" role="status">Payment pending · checking securely</p>
-            {qrPayment.statusMessage && <p className="checkout-qr-error" role="alert">{qrPayment.statusMessage}</p>}
-          </>}
-          {qrPayment.state === "FAILED" && <>
-            <p role="status">{qrPayment.canRetry ? "The payment attempt failed. You may scan the same order QR again." : "Payment could not be completed. Your cart is still saved."}</p>
-            {qrPayment.canRetry && <img className="checkout-qr-image" src={qrPayment.imageUrl} alt="Razorpay UPI payment QR code" />}
-            {qrPayment.canRetry && <button className="checkout-qr-action" type="button" onClick={() => setQrPayment((current) => ({ ...current, state: "PENDING" }))}>Check payment again</button>}
-          </>}
-          {qrPayment.state === "EXPIRED" && <p role="status">This QR has expired. Your cart is saved; start checkout again to create a new one.</p>}
-          {qrPayment.state === "SUCCESS" && <p role="status">Your payment was verified and your order is confirmed.</p>}
-        </section>
-      </div>}
     </div>
   );
 }
